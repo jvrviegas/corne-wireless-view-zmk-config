@@ -125,7 +125,7 @@
             display-name = "Base";
             bindings = <
 &trans          &kp Q        &kp W        &kp F         &kp P         &kp B        &kp J    &kp L             &kp U         &kp Y        &kp SEMICOLON  &trans
-&trans          &HML LGUI A  &HML LALT R  &HML LCTRL S  &HMShiftL LSHFT T  &kp G        &kp M    &HMShiftR RSHFT N      &HMR RCTRL E  &HMR RALT I  &HMR RGUI O    &trans
+&trans          &HML LGUI A  &HML RALT R  &HML LCTRL S  &HMShiftL LSHFT T  &kp G        &kp M    &HMShiftR RSHFT N      &HMR RCTRL E  &HMR LALT I  &HMR RGUI O    &trans
 &kp LEFT_SHIFT  &kp Z        &kp X        &kp C         &kp D         &kp V        &kp K    &kp H             &kp COMMA     &kp DOT      &kp FSLH       &kp RIGHT_SHIFT
                                           &none         &mo 1         &kp SPACE    &kp RET  &CustomLT 2 BSPC  &none
             >;
