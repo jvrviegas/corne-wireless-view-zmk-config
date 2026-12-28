@@ -12,6 +12,13 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 
+#define BASE 0
+#define LOWER 1
+#define RAISE 2
+#define GAME 3
+#define GAME_LOWER 4
+#define DEVICE 5
+
 / {
     combos {
         compatible = "zmk,combos";
@@ -32,6 +39,7 @@
             timeout-ms = <50>;
             key-positions = <1 2>;
             bindings = <&kp TAB>;
+            layers = <BASE LOWER RAISE GAME DEVICE>;
         };
 
         combo_delete {
@@ -127,7 +135,7 @@
 &trans          &kp Q        &kp W        &kp F         &kp P         &kp B        &kp J    &kp L             &kp U         &kp Y        &kp SEMICOLON  &trans
 &trans          &HML LGUI A  &HML RALT R  &HML LCTRL S  &HMShiftL LSHFT T  &kp G        &kp M    &HMShiftR RSHFT N      &HMR RCTRL E  &HMR LALT I  &HMR RGUI O    &trans
 &kp LEFT_SHIFT  &kp Z        &kp X        &kp C         &kp D         &kp V        &kp K    &kp H             &kp COMMA     &kp DOT      &kp FSLH       &kp RIGHT_SHIFT
-                                          &none         &mo 1         &kp SPACE    &kp RET  &CustomLT 2 BSPC  &none
+                                          &none         &mo LOWER         &kp SPACE    &kp RET  &CustomLT RAISE BSPC  &none
             >;
         };
 
@@ -163,16 +171,38 @@
             >;
         };
 
+        // Toggle with LOWER + RAISE + P. Typing stays unchanged until LOWER is held.
+        game_layer {
+            display-name = "Game";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                                &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        // Game Lower: only the left-hand letter keys override Lower.
+        game_lower_layer {
+            display-name = "GmLower";
+            bindings = <
+&trans  &kp F1     &kp F2     &kp F3     &kp F4     &kp F5     &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp F6     &kp F7     &kp F8     &kp F9     &kp F10    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LA(A)  &kp LA(S)  &kp LA(E)  &kp LA(Q)  &kp ESC    &trans  &trans  &trans  &trans  &trans  &trans
+                                &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
         device {
             // -----------------------------------------------------------------------------------------
-            // |      | CAPS|BRTDN|BRTUP|     |     |   | BT0 | BT1 | BT2 | BT3 | ESC |      |
+            // |      | CAPS|BRTDN|BRTUP|GAME |     |   | BT0 | BT1 | BT2 | BT3 | ESC |      |
             // |      | PREV| NEXT|VOLDN|VOLUP|PLAY |   |MS_L |MS_DN|MS_UP|MS_R |     |      |
             // |      |     |     |LCLK |RCLK |     |   |SC_L |SC_DN|SC_UP|SC_R |     |BTCLR |
             //                    |     |     |     |   |     |     |     |
 
             display-name = "Device";
             bindings = <
-&none  &kp CAPSLOCK  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &none         &none       &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3     &kp ESC  &none
+&none  &kp CAPSLOCK  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &tog GAME     &none       &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3     &kp ESC  &none
 &none  &kp C_PREV    &kp C_NEXT            &kp C_VOL_DN          &kp C_VOL_UP  &kp C_PP    &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT  &none    &none
 &none  &none         &none                 &mkp LCLK             &mkp RCLK     &trans      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &none    &bt BT_CLR
                                            &none                 &none         &none       &none           &none           &none
@@ -189,9 +219,14 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
+        game_lower {
+            if-layers = <LOWER GAME>;
+            then-layer = <GAME_LOWER>;
+        };
+
         device {
-            if-layers = <1 2>;
-            then-layer = <3>;
+            if-layers = <LOWER RAISE>;
+            then-layer = <DEVICE>;
         };
     };
 };
