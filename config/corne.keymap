@@ -186,9 +186,9 @@
         game_lower_layer {
             display-name = "GmLower";
             bindings = <
-&trans  &kp ESC    &kp F5     &kp F6     &kp F7  &kp F8     &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp LA(Q)  &kp F1     &kp F2     &kp F3  &kp F4     &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp LA(A)  &kp LA(S)  &kp LA(E)  &kp F9  &kp F10    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp F1     &kp F2     &kp F3     &kp F4     &kp F5     &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp F6     &kp F7     &kp F8     &kp F9     &kp F10    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LA(A)  &kp LA(S)  &kp LA(E)  &kp LA(Q)  &kp ESC    &trans  &trans  &trans  &trans  &trans  &trans
                                 &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
